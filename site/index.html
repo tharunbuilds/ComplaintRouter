@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Complaint Router · confidence-gated triage on CFPB complaints</title>
+<meta name="description" content="Drag the confidence threshold and watch automation coverage fall while routing accuracy rises, on 8,000 held-out CFPB complaints.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo" aria-hidden="true"></span><div><h1>Complaint Router</h1><p>Confidence-gated triage on real CFPB complaints</p></div></div>
+  <nav id="models" class="seg" aria-label="Model"></nav>
+</header>
+
+<main>
+  <section class="hero card" aria-labelledby="hero-h">
+    <div class="hero-left">
+      <p class="eyebrow">Auto-route when the model is at least</p>
+      <h2 id="hero-h" class="thr"><output id="thr-out">0.80</output><span>confident</span></h2>
+      <div class="slider-wrap">
+        <input id="thr" type="range" min="0.70" max="0.95" step="0.01" value="0.80" aria-label="Confidence threshold for automatic routing">
+        <div class="ticks"><span>0.70<em>more automation</em></span><span>0.95<em>more accuracy</em></span></div>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><label>Automation coverage</label><b id="k-cov">–</b><small id="k-cov-s"></small></div>
+        <div class="kpi"><label>Accuracy on auto-routed</label><b id="k-acc">–</b><small id="k-acc-s"></small></div>
+        <div class="kpi"><label>Sent to human review</label><b id="k-rev">–</b><small id="k-rev-s"></small></div>
+        <div class="kpi"><label>Wrong routes avoided</label><b id="k-saved">–</b><small id="k-saved-s"></small></div>
+      </div>
+      <div class="lanebar" aria-hidden="true">
+        <div id="lb-ok" class="seg-ok"></div><div id="lb-bad" class="seg-bad"></div><div id="lb-rev" class="seg-rev"></div>
+      </div>
+      <ul class="legend">
+        <li><i class="d ok"></i>Auto-routed, matches consumer's label</li>
+        <li><i class="d bad"></i>Auto-routed, differs</li>
+        <li><i class="d rev"></i>Human review</li>
+      </ul>
+    </div>
+    <div class="hero-right">
+      <h3>Coverage versus accuracy</h3>
+      <p class="sub">Every point is one threshold. The bold stretch is the slider's range.</p>
+      <svg id="curve" viewBox="0 0 520 330" role="img" aria-label="Coverage versus accuracy curve"></svg>
+    </div>
+  </section>
+
+  <section class="grid2">
+    <article class="card">
+      <h3>Are the confidences trustworthy?</h3>
+      <p class="sub" id="cal-sub"></p>
+      <svg id="calib" viewBox="0 0 360 300" role="img" aria-label="Reliability diagram"></svg>
+    </article>
+    <article class="card">
+      <h3>Model comparison</h3>
+      <p class="sub">Measured on the same 8,000 held-out complaints. Coverage and accuracy follow the slider.</p>
+      <div class="tablewrap"><table id="cmp"></table></div>
+    </article>
+  </section>
+
+  <section class="card queue">
+    <div class="qhead">
+      <div><h3>Review queue replay</h3><p class="sub">Complaints arrive in date order. Below the threshold they wait for a person. Click one to read it.</p></div>
+      <div class="qctl"><span id="q-prog"></span><button id="replay" class="btn">▶ Replay</button></div>
+    </div>
+    <div class="lanes">
+      <div class="lane auto"><h4>Auto-routed <b id="q-auto-n">0</b></h4><ul id="q-auto"></ul></div>
+      <div class="lane rev"><h4>Human review <b id="q-rev-n">0</b></h4><ul id="q-rev"></ul></div>
+    </div>
+  </section>
+
+  <section class="grid2">
+    <article class="card">
+      <h3>Confident, and wrong</h3>
+      <p class="sub">The most confident mistakes. These are what a threshold cannot catch.</p>
+      <ul id="hc" class="rows"></ul>
+    </article>
+    <article class="card">
+      <h3>Where the model disagrees with the form</h3>
+      <p class="sub">Most common consumer-label → model-choice pairs among mistakes.</p>
+      <ul id="pairs" class="rows"></ul>
+    </article>
+  </section>
+
+  <footer class="card note">
+    <h3>Read this before trusting any number</h3>
+    <ul>
+      <li><b>Labels are not ground truth.</b> “Accuracy” means agreement with the product the consumer picked on the complaint form. Consumers often pick a neighbouring product.</li>
+      <li><b>Held out in time.</b> Trained on complaints before 2022-10-09, calibrated on the next slice, tested on the latest. Numbers come from <code>data/results.json</code>, computed offline; this page runs no model and makes no network calls after loading.</li>
+      <li><b>Class mix is capped.</b> Credit reporting is 66% of raw complaints, so each product is capped at 15,000 rows. Raw-mix accuracy would look higher and mean less.</li>
+      <li><b>Data ends 2023-03-11.</b> The official CFPB feed no longer carries narratives, so this uses a public Parquet copy. “Replay” is a replay, not a live feed.</li>
+      <li><b>Gemini rows say “not run”</b> because no API key was used to produce them. Nothing here is estimated.</li>
+    </ul>
+  </footer>
+</main>
+
+<aside id="insp" class="insp" hidden aria-live="polite"></aside>
+<noscript><p style="padding:2rem">This dashboard needs JavaScript.</p></noscript>
+<script src="stats.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
