@@ -1,0 +1,14 @@
+ts	id	event	commit	hash	note	result
+2026-12-11T23:57:53Z	slider-numbers	add	3714086	f223da0069412ee5	For every threshold t, auto + review = N, coverage = auto/N, and accuracy on auto-routed = correct auto / auto, equal to an independent recomputation from the stored predictions	unchecked
+2026-12-11T23:57:53Z	slider-monotone	add	3714086	f223da0069412ee5	Coverage never rises as the threshold rises, and t=0 auto-routes every complaint	unchecked
+2026-12-11T23:57:53Z	results-recompute	add	3714086	7a6b49988f5d19e6	Every accuracy, macro F1 and calibration error in results.json recomputes from the stored predictions, and models that were not run carry no numbers	unchecked
+2026-12-11T23:57:54Z	waived-site-app-js	waive	3714086		Screen code: layout and DOM glue. The numbers it shows come from site/stats.js, which is covered; the page is checked by a browser walk	waived
+2026-12-11T23:57:54Z	waived-site-index-html	waive	3714086		Screen code: layout and DOM glue. The numbers it shows come from site/stats.js, which is covered; the page is checked by a browser walk	waived
+2026-12-11T23:57:54Z	waived-site-styles-css	waive	3714086		Screen code: layout and DOM glue. The numbers it shows come from site/stats.js, which is covered; the page is checked by a browser walk	waived
+2026-12-11T23:57:54Z	waived-pipeline-prepare-py	waive	3714086		Offline pipeline. Its outputs are checked by check_results.py (recompute) and check_split.py (time order, in make check); mutating training would need a rebuild of minutes per defect	waived
+2026-12-11T23:57:54Z	waived-pipeline-train-py	waive	3714086		Offline pipeline. Its outputs are checked by check_results.py (recompute) and check_split.py (time order, in make check); mutating training would need a rebuild of minutes per defect	waived
+2026-12-11T23:57:54Z	waived-pipeline-router-py	waive	3714086		Offline pipeline. Its outputs are checked by check_results.py (recompute) and check_split.py (time order, in make check); mutating training would need a rebuild of minutes per defect	waived
+2026-12-11T23:57:54Z	waived-pipeline-check-split-py	waive	3714086		Offline pipeline. Its outputs are checked by check_results.py (recompute) and check_split.py (time order, in make check); mutating training would need a rebuild of minutes per defect	waived
+2026-12-11T23:57:54Z	slider-numbers	run	3714086	f223da0069412ee5	exit 0, 1.3 s	holds
+2026-12-11T23:57:56Z	slider-monotone	run	3714086	f223da0069412ee5	exit 0, 0.8 s	holds
+2026-12-11T23:57:57Z	results-recompute	run	3714086	7a6b49988f5d19e6	exit 0, 0.2 s	holds
