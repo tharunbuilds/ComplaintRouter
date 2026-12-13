@@ -74,7 +74,7 @@
     <h3>Before you trust these numbers</h3>
     <ul>
       <li>CFPB is the US Consumer Financial Protection Bureau, which collects these complaints.</li>
-      <li>"Right" and "accuracy" mean the model picked the same product the consumer picked on the complaint form. The form isn't always right, because people often pick a neighbouring product.</li>
+      <li>"Right" and "accuracy" mean the model picked the same product the consumer picked on the complaint form. The form isn't always right, because people often pick a neighboring product.</li>
       <li>The test complaints are newer than the training ones. The model trained on the earliest <span data-f="trainShare"></span> (to <span data-f="trainEnd"></span>), was calibrated on the next <span data-f="calibShare"></span> and was tested on the latest <span data-f="testShare"></span>. The numbers were computed offline and saved in <code>data/results.json</code>. This page runs no model and makes no network calls after it loads.</li>
       <li>Credit reporting is <span data-f="rawShare"></span> of the raw complaints from the training years, so each product is capped at <span data-f="cap"></span> rows. Without the cap, accuracy would look higher and tell you less.</li>
       <li>The training and test data end on <span data-f="dataEnd"></span> and come from a public Parquet copy. CFPB stopped publishing complaint text in August 2026 and keeps an archive of the earlier text, which the 2026 check uses. The sorting run replays old complaints. It isn't a live feed.</li>

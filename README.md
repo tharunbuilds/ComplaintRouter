@@ -1,10 +1,10 @@
 # Complaint Router
 
-- **Problem:** consumer complaints have to reach the right team, and a wrong guess wastes someone's time.
-- **What I built:** models that sort a complaint on their own when they are confident, and pass it to a person when they aren't.
-- **Result:** logistic regression at a 0.80 confidence threshold sorts 67% of 8,000 newer complaints automatically and matches the consumer's own choice on 94% of those.
-- **Also tried:** fine-tuning the open-source Laya model raised it from 57% to 82% accuracy, just behind logistic regression (83%).
-- **Live demo:** https://complaint-router-2jp.pages.dev
+Consumer complaints have to reach the right team, and a wrong guess wastes someone's time. I built models that sort a complaint on their own when they are confident, and pass it to a person when they aren't.
+
+At a 0.80 confidence threshold, logistic regression sorts 67% of 8,000 newer complaints automatically and matches the consumer's own choice on 94% of those. I also fine-tuned the open-source Laya model, which raised it from 57% to 82% accuracy, just behind logistic regression (83%).
+
+Live demo: https://complaint-router-2jp.pages.dev
 
 ![The dashboard: a confidence slider with the share sorted automatically and how often that is right](docs/screenshot.jpg)
 
@@ -14,12 +14,12 @@ It's a single static page with no backend, API key or login, built from a Python
 
 ## What you see
 
-- **A confidence slider** from 0.70 to 0.95. At or above it a complaint is sorted automatically; below it, a person reads it. Two figures follow it: the share sorted automatically, and how often the model is right on those.
-- **A model switch** between logistic regression, linear SVM and fine-tuned Laya.
-- **Sorting run:** replays saved predictions one by one, oldest first. It starts when you scroll to it (not if your system asks for reduced motion). Click any complaint to read it.
-- **Model comparison**, including Laya before fine-tuning.
-- **Three years later:** the same models on April 2026 complaints.
-- **Confident mistakes:** the ones the model was surest about.
+- A confidence slider from 0.70 to 0.95. At or above it a complaint is sorted automatically; below it, a person reads it. Two figures follow it: the share sorted automatically, and how often the model is right on those.
+- A model switch between logistic regression, linear SVM and fine-tuned Laya.
+- The sorting run replays saved predictions one by one, oldest first. It starts when you scroll to it (not if your system asks for reduced motion). Click any complaint to read it.
+- A model comparison, including Laya before fine-tuning.
+- "Three years later" shows the same models on April 2026 complaints.
+- "Confident mistakes" lists the ones the model was surest about.
 
 The address keeps the threshold and model, so a link such as https://complaint-router-2jp.pages.dev/#t=0.90&m=tfidf-svm opens that view.
 
@@ -61,7 +61,11 @@ The models trained on 2021-2023 data, not retrained, on 20,940 complaints receiv
 | Linear SVM | 84.1% to 81.3% | 69.0% to 63.0% | 93.5% to 90.9% |
 | Laya fine-tuned | 81.7% to 80.1% | 66.9% to 65.2% | 92.7% to 91.7% |
 
-Both years are weighted to the product mix of the 2023 test set, which is capped per product. Unweighted 2026 accuracy is 76.6% (logistic regression), 78.8% (SVM) and 78.6% (Laya fine-tuned). All three slipped. Laya fine-tuned slipped least and its calibration error stayed at 0.010. In 2026 it is ahead of logistic regression by 0.67 points weighted (before rounding) (paired standard error 0.3) and 2.1 unweighted (0.3), a small lead that is probably real, and it still trails the SVM. It starts from a model pretrained elsewhere, on data we can't date, which may be why it slips less. The threshold sends more to people, but accuracy on what it still routes fell too. Calibration error rose (0.020 to 0.033 for logistic regression, 0.029 to 0.050 for the SVM), so a real system should refit the temperature now and then. The biggest drop by queue is Checking or savings (recall 83% to 76%).
+Both years are weighted to the product mix of the 2023 test set, which is capped per product. Unweighted 2026 accuracy is 76.6% (logistic regression), 78.8% (SVM) and 78.6% (Laya fine-tuned).
+
+All three slipped, Laya fine-tuned least, and its calibration error stayed at 0.010. In 2026 it beats logistic regression by 0.67 points weighted and 2.1 unweighted. The standard error on each gap is 0.3, so the lead is small but probably real. It still trails the SVM. It starts from a model pretrained elsewhere, on data we can't date, which may be why it slips less.
+
+The threshold now sends more complaints to people, but accuracy on the ones still sorted fell too. Calibration error rose (0.020 to 0.033 for logistic regression, 0.029 to 0.050 for the SVM), so a real system should refit the temperature now and then. The biggest drop by queue is Checking or savings (recall 83% to 76%).
 
 Read it with care:
 
@@ -107,7 +111,7 @@ How the figures are checked: [docs/verification.md](docs/verification.md).
 
 ## Limitations
 
-- The label is only what the consumer chose on a form, and "accuracy" always means agreeing with that choice. People pick neighbouring products (a foreclosure complaint filed under debt collection). Several of the most confident "mistakes" in the error list look to me like the form is wrong and the model is right.
+- The label is only what the consumer chose on a form, and "accuracy" always means agreeing with that choice. People pick neighboring products (a foreclosure complaint filed under debt collection). Several of the most confident "mistakes" in the error list look to me like the form is wrong and the model is right.
 - Calibration was fitted on one time slice and checked on a later one. It can drift when the mix of complaints changes.
 - The training data ends on 2023-03-11. It was checked once on April 2026 complaints (above), which says nothing about other months.
 - The sorting run is a replay. Nothing is streamed, and its speed is set for watching, not by how fast the model is.
@@ -136,7 +140,7 @@ Seeds are fixed (`SEED = 7`). The shipped `site/data/results.json` is committed,
 
 `pipeline/predict_laya.py` scores the same 8,000 test complaints with [Laya](https://huggingface.co/convaiinnovations/laya), an open-source (Apache-2.0) decision model that runs locally: `pip install laya`, then `make data` (builds the corpus) and `make laya`. A `choice` question over the 7 queues, with "Other" as the catch-all. Measured: 57.1% accuracy, macro F1 0.567, median 358 ms per complaint on CPU. Zero-shot, so far below the trained TF-IDF models (83-84%). I applied no temperature scaling to this run. The page shows it only as the "Laya before fine-tuning" table row, using its confidences as they come.
 
-**Fine-tuned.** One epoch of `laya-train` (laya 0.6.0, base `convaiinnovations/laya`, seed 7) on a random 14,000 of the training complaints (13,600 trained, 400 held out by the trainer), on a free Colab T4: 81.7% accuracy, macro F1 0.820. At a threshold of 0.80 it sorts 66.9% automatically at 92.7% accuracy (logistic regression: 67.1% at 93.8%), and it is behind logistic regression on F1 in all 7 queues. Training on all 67,370 rows was not tried.
+For the fine-tuned version, I ran one epoch of `laya-train` (laya 0.6.0, base `convaiinnovations/laya`, seed 7) on a random 14,000 of the training complaints (13,600 trained, 400 held out by the trainer), on a free Colab T4. It reached 81.7% accuracy, macro F1 0.820. At a threshold of 0.80 it sorts 66.9% automatically at 92.7% accuracy (logistic regression: 67.1% at 93.8%), and it is behind logistic regression on F1 in all 7 queues. Training on all 67,370 rows was not tried.
 
 ```bash
 python3 pipeline/export_decisions.py   # writes data/processed/decisions/{train,calib,test}.jsonl
@@ -158,6 +162,6 @@ npx wrangler pages deploy site --project-name complaint-router
 
 `site/` is plain static files: no build step, no server, no external requests (system fonts only).
 
-## Data and licence
+## Data and license
 
-CFPB complaint data is U.S. government data. Narratives are the consumers' words as published by the CFPB. The Hugging Face copy is a third-party mirror; check its terms before redistributing the raw data. No licence is declared yet; add one before others reuse the code.
+CFPB complaint data is U.S. government data. Narratives are the consumers' words as published by the CFPB. The Hugging Face copy is a third-party mirror; check its terms before redistributing the raw data. No license is declared yet; add one before others reuse the code.
