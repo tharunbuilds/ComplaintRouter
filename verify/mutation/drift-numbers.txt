@@ -1,0 +1,14 @@
+run by hand in a copy (100x verify mutate cannot copy untracked files without git)
+10 of 11 planted defects caught
+killed  1  planted: conf >= t -> conf > t
+killed  2  planted: w = np.asarray(mix)[label] / own[label] -> w = np.asarray(mix)[label]
+killed  3  planted: auto = pred == label, conf >= t -> auto = pred == label, conf >= 0
+killed  4  planted: share(ok, every) -> share(auto, every)
+killed  5  planted: share(ok, auto) -> share(ok, every)
+killed  6  planted: 2 * tp + fp + fn -> 2 * tp + fp + 2 * fn
+killed  7  planted: np.average(conf[m], weights=w[m]) -> np.average(conf[m])
+SURVIVED  8  planted: / w.sum()  -> / len(w) 
+killed  9  planted: share(ok, label == c) -> share(auto, label == c)
+killed  10  planted: if w[of].sum() else None -> if w[of].sum() else 0.0
+killed  11  planted: r(np.mean(f1)) -> r(np.median(f1))
+note: survivor 8 is equivalent here: the weights sum to the row count whenever every class is present

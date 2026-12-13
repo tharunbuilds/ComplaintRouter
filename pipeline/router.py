@@ -15,6 +15,8 @@ class LinearRouter:
     """TF-IDF features, a linear classifier, and a temperature fitted on a later calibration slice."""
     def __init__(self, vectorizer, clf, classes, temperature=1.0):
         self.vec, self.clf, self.classes, self.T = vectorizer, clf, list(classes), temperature
+        # A fitted LogisticRegression can hold non-contiguous weights, which scipy then copies on every call (about 2 ms).
+        clf.coef_ = np.asfortranarray(clf.coef_)
 
     def probabilities(self, texts):
         logits = self.clf.decision_function(self.vec.transform([clean(t) for t in texts]))

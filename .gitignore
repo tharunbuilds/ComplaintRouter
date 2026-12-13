@@ -4,3 +4,9 @@ node_modules/
 __pycache__/
 data/raw/
 data/processed/
+.claude/
+.100x/shots/
+.100x/review/
+.wrangler/
+
+complaint-router-film/

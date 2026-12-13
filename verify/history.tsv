@@ -12,3 +12,47 @@ ts	id	event	commit	hash	note	result
 2026-12-11T23:57:54Z	slider-numbers	run	3714086	f223da0069412ee5	exit 0, 1.3 s	holds
 2026-12-11T23:57:56Z	slider-monotone	run	3714086	f223da0069412ee5	exit 0, 0.8 s	holds
 2026-12-11T23:57:57Z	results-recompute	run	3714086	7a6b49988f5d19e6	exit 0, 0.2 s	holds
+2026-12-12T00:03:41Z	slider-numbers	mutate	6ce5c25	f223da0069412ee5	killed 17 (3 by a timeout), survived 8, invalid 0. 25 planted of 38 possible, seed 3. Report in verify/mutation/slider-numbers.txt	killed 17 of 25
+2026-12-12T00:06:57Z	slider-monotone	mutate	6ce5c25	f223da0069412ee5	killed 17 (3 by a timeout), survived 8, invalid 0. 25 planted of 38 possible, seed 3. Report in verify/mutation/slider-monotone.txt	killed 17 of 25
+2026-12-12T00:11:42Z	slider-numbers	mutate	6ce5c25	2d8f20959022e717	killed 33 (4 by a timeout), survived 5, invalid 0. 38 planted. Report in verify/mutation/slider-numbers.txt	killed 33 of 38
+2026-12-12T00:16:08Z	slider-monotone	mutate	6ce5c25	2d8f20959022e717	killed 33 (4 by a timeout), survived 5, invalid 0. 38 planted. Report in verify/mutation/slider-monotone.txt	killed 33 of 38
+2026-12-12T00:21:11Z	slider-numbers	mutate	6ce5c25	0172e4aee31a5bf2	killed 32 (4 by a timeout), survived 6, invalid 0. 38 planted. Report in verify/mutation/slider-numbers.txt	killed 32 of 38
+2026-12-12T00:21:21Z	slider-numbers	mutate	6ce5c25	0172e4aee31a5bf2	killed 0, survived 2, invalid 0. 2 planted. Report in verify/mutation/slider-numbers.txt	killed 0 of 2
+2026-12-12T00:25:51Z	slider-numbers	mutate	6ce5c25	dcaf42b67970e679	killed 34 (4 by a timeout), survived 4, invalid 0. 38 planted. Report in verify/mutation/slider-numbers.txt	killed 34 of 38
+2026-12-12T00:30:12Z	slider-monotone	mutate	6ce5c25	dcaf42b67970e679	killed 34 (4 by a timeout), survived 4, invalid 0. 38 planted. Report in verify/mutation/slider-monotone.txt	killed 34 of 38
+2026-12-12T00:30:58Z	results-recompute	mutate	6ce5c25	7a6b49988f5d19e6	killed 1, survived 7, invalid 0. 8 planted. Report in verify/mutation/results-recompute.txt	killed 1 of 8
+2026-12-12T00:31:42Z	results-recompute	mutate	6ce5c25	87059f002666dccf	killed 8, survived 0, invalid 0. 8 planted. Report in verify/mutation/results-recompute.txt	killed 8 of 8
+2026-12-12T00:31:56Z	slider-numbers	run	6ce5c25	dcaf42b67970e679	exit 0, 0.6 s	holds
+2026-12-12T00:31:56Z	slider-monotone	run	6ce5c25	dcaf42b67970e679	exit 0, 0.5 s	holds
+2026-12-12T00:31:57Z	results-recompute	run	6ce5c25	87059f002666dccf	exit 0, 0.5 s	holds
+2026-12-12T00:31:58Z	slider-numbers	sync	6ce5c25	dcaf42b67970e679	Read site/stats.js, stats_probe.js, recompute_check.py: probe returns coverage, accuracy, review counts, mismatches; compared with a mask-based recompute plus a planted flaw; mutation 34 of 38, survivors are Node export glue	holds
+2026-12-12T00:31:58Z	slider-monotone	sync	6ce5c25	dcaf42b67970e679	Read site/stats.js, stats_probe.js, recompute_check.py: probe returns coverage, accuracy, review counts, mismatches; compared with a mask-based recompute plus a planted flaw; mutation 34 of 38, survivors are Node export glue	holds
+2026-12-12T00:31:58Z	results-recompute	sync	6ce5c25	87059f002666dccf	Read check_results.py: tolerance 6e-5 and 7 tampered copies that must each be flagged; 8 of 8 edits caught	holds
+2026-12-12T01:10:19Z	slider-numbers	run	6ce5c25	dcaf42b67970e679	exit 0, 0.5 s	holds
+2026-12-12T01:10:20Z	slider-monotone	run	6ce5c25	dcaf42b67970e679	exit 0, 0.6 s	holds
+2026-12-12T01:10:20Z	results-recompute	run	6ce5c25	87059f002666dccf	exit 0, 0.5 s	holds
+2026-12-12T01:16:40Z	waived-pipeline-predict-gemini-py	waive	6ce5c25		optional adapter, needs a key and the live API; cannot run offline	waived
+2026-12-12T01:16:49Z	waived-claude-skills-100x-assets-asset-check-mjs	waive	6ce5c25		vendored 100x tooling, not project code	waived
+2026-12-12T01:16:49Z	waived-claude-skills-100x-assets-economy-simulator-mjs	waive	6ce5c25		vendored 100x tooling, not project code	waived
+2026-12-12T01:16:49Z	waived-claude-skills-100x-assets-fresh-data-check-mjs	waive	6ce5c25		vendored 100x tooling, not project code	waived
+2026-12-12T01:16:49Z	waived-claude-skills-100x-assets-money-checks-test-mjs	waive	6ce5c25		vendored 100x tooling, not project code	waived
+2026-12-12T01:16:49Z	waived-claude-skills-100x-assets-property-checker-mjs	waive	6ce5c25		vendored 100x tooling, not project code	waived
+2026-12-12T01:16:49Z	waived-claude-skills-100x-assets-seed-localstorage-js	waive	6ce5c25		vendored 100x tooling, not project code	waived
+2026-12-12T06:11:20Z	waived-pipeline-predict-laya-py	waive	6ce5c25		optional adapter; needs a downloaded model and a long local run, and check_results.py checks the merged numbers	waived
+2026-12-12T06:11:20Z	waived-pipeline-predict-openai-py	waive	6ce5c25		optional adapter, needs a key and the live API, so it cannot run offline	waived
+2026-12-12T06:11:21Z	waived-pipeline-queues-py	waive	6ce5c25		constant table of queue descriptions, no logic to state	waived
+2026-12-12T06:11:29Z	results-recompute	run	6ce5c25	e075c3f3ab36103d	exit 0, 0.3 s	holds
+2026-12-12T06:11:29Z	results-recompute	sync	6ce5c25	e075c3f3ab36103d	train.py now merges laya and openai in place of the two Gemini keys; check_results.py plants its false model-not-run lie on openai. make check passes and the planted lies are still caught (7 of 7).	holds
+2026-12-12T06:16:16Z	waived-pipeline-predict-gemini-py	retire	6ce5c25		the file was deleted; predict_laya.py and predict_openai.py replace it	retired
+2026-12-12T17:03:10Z	waived-pipeline-check-adapters-py	waive			parsing and output files are tested offline by pipeline/check_adapters.py in make check (it fails when the token strip is removed); the real services are not tested	waived
+2026-12-12T19:47:55Z	drift-numbers	add		bb17ef2b06d187ae	The 2023 and 2026 metrics in drift.json equal an independent per-class recomputation from the stored predictions, with 2026 rows reweighted to the 2023 class mix, and a confidence equal to the threshold is auto-routed	unchecked
+2026-12-12T19:47:55Z	drift-numbers	run		bb17ef2b06d187ae	exit 1, 1.1 s	broken
+2026-12-12T19:48:10Z	drift-numbers	run		e11bc26ab5339b99	exit 0, 1.1 s	holds
+2026-12-12T19:48:12Z	results-recompute	run		e075c3f3ab36103d	exit 0, 1.1 s	holds
+2026-12-12T19:48:40Z	drift-numbers	sync		e11bc26ab5339b99	hand-worked ECE value corrected; planted defects run by hand	holds
+2026-12-12T19:48:40Z	drift-numbers	run		e11bc26ab5339b99	exit 0, 1.1 s	holds
+2026-12-12T19:48:49Z	drift-numbers	run		e11bc26ab5339b99	exit 0, 1.1 s	holds
+2026-12-12T19:48:54Z	drift-numbers	run		e11bc26ab5339b99	exit 0, 1.1 s	holds
+2026-12-12T20:06:53Z	drift-numbers	run		248b4bf21fcb881f	exit 0, 1.4 s	holds
+2026-12-12T20:07:47Z	drift-numbers	run		248b4bf21fcb881f	exit 0, 1.8 s	holds
+2026-12-12T20:07:49Z	drift-numbers	sync		248b4bf21fcb881f	added sub-product mapping and no-credit-reporting figures, checked by the second formula	holds

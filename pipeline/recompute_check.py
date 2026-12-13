@@ -8,12 +8,14 @@ import json, pathlib, subprocess, sys, copy
 import numpy as np
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-THRESHOLDS = [0.70, 0.75, 0.82, 0.90, 0.95, 0.5, 0.0, 0.99]
+THRESHOLDS = [0.70, 0.75, 0.82, 0.90, 0.95, 0.5, 0.0, 0.99, 1.5]  # 1.5: above every confidence, so nothing is auto-routed
 
 def python_numbers(label, pred, conf, t):
     label, pred, conf = map(np.asarray, (label, pred, conf))
-    mask = conf >= t
-    return [t, int(mask.sum()), int((pred[mask] == label[mask]).sum()), int((~mask).sum())]
+    mask = conf >= t; n = len(conf)
+    auto, right = int(mask.sum()), int((pred[mask] == label[mask]).sum())
+    total_right = int((pred == label).sum())
+    return [t, auto, right, n - auto, auto / n, (right / auto if auto else None), total_right - right, (n - auto) - (total_right - right), auto - right]
 
 def node_numbers(r):
     payload = {"label": r["complaints"]["label"], "thresholds": THRESHOLDS,
@@ -26,7 +28,9 @@ def mismatches(r, nodes):
     for mid, m in r["complaints"]["models"].items():
         for row in nodes[mid]:
             want = python_numbers(r["complaints"]["label"], m["pred"], m["conf"], row[0])
-            if row != want: bad.append((mid, row, want))
+            # integers must match exactly; coverage and accuracy to 1e-12
+            same = row[:4] == want[:4] and row[6:] == want[6:] and abs(row[4] - want[4]) < 1e-12 and (row[5] is None) == (want[5] is None) and (row[5] is None or abs(row[5] - want[5]) < 1e-12)
+            if not same: bad.append((mid, row, want))
     return bad
 
 def invariants(r):

@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: python3 pipeline/check_results.py
+# defect: pipeline/check_results.py:35 edit: tolerance so loose a fabricated metric would pass
+# exit: 1
+# digest: a4936ebd22af36f0
+FAIL  results-recompute. a planted defect made the check fail at pipeline/check_results.py:35: edit: tolerance so loose a fabricated metric would pass (exit 1)
+results.json recompute: PASS
+planted lies caught: 3 of 7 ; missed: fabricated accuracy, fabricated macro F1, fabricated calibration error, one prediction changed after the metrics

@@ -1,0 +1,61 @@
+$ python3 pipeline/recompute_check.py
+mutate slider-numbers
+files pipeline/stats_probe.js, site/stats.js
+planted 38 edits, every one this command can make here.
+killed    34 (4 by a timeout). The check failed on a planted defect.
+survived  4. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     34 of 38 caught of the defects that ran, 89.5%. Without the 4 that only ran out of time: 30 of 38, 78.9%.
+
+survivors. Each is a defect the check did not notice.
+  site/stats.js:23  condition: typeof module !== "undefined" && module.exports becomes true
+  site/stats.js:23  operand: delete typeof module !== "undefined" &&
+  site/stats.js:23  operand: delete && module.exports
+  site/stats.js:23  logic: && becomes ||
+
+next. Read each survivor: is it a gap in the check, or an edit that changes nothing? For a gap, add a case that fails with that defect in, then run this again. --min <percent> makes a lower score exit 1.
+
+What this cannot show. A survivor is a defect the check did not notice, or an edit that changes nothing a person could see (an equivalent defect). Only a reader can tell which.
+A count is about the defects planted and says nothing about the ones that were not.
+Edits are single and come from a fixed list, so a defect that needs two is not measured.
+The automatic edits read JavaScript and TypeScript. --edits takes a list of edits for any other language.
+
+every defect
+  killed    pipeline/stats_probe.js:3  number: 0 becomes 1. exit 1
+  killed    pipeline/stats_probe.js:3  word: "utf8" becomes "fs". exit 1
+  killed    pipeline/stats_probe.js:6  compare: === becomes !==. exit 1
+  killed    pipeline/stats_probe.js:6  number: 1 becomes 0. exit 1
+  killed    pipeline/stats_probe.js:6  number: 0 becomes 1. exit 1
+  killed    site/stats.js:5  arithmetic: - becomes +. exit 1
+  killed    site/stats.js:6  arithmetic: + becomes -. exit 1
+  killed    site/stats.js:6  number: 1 becomes 0. exit 1
+  killed    site/stats.js:7  arithmetic: + becomes -. exit 1
+  killed    site/stats.js:7  number: 1 becomes 0. exit 1
+  killed    site/stats.js:7  arithmetic: + becomes -. exit 1
+  killed    site/stats.js:7  number: 1 becomes 0. exit 1
+  killed    site/stats.js:7  number: 0 becomes 1. exit 1
+  killed    site/stats.js:12  number: 0 becomes 1. exit 1
+  killed    site/stats.js:13  condition: lo < hi becomes false. exit 1
+  killed    site/stats.js:13  compare: < becomes <=. timed out after 60 s
+  killed    site/stats.js:13  arithmetic: + becomes -. exit 1
+  killed    site/stats.js:13  number: 1 becomes 0. timed out after 60 s
+  killed    site/stats.js:13  condition: P.sortedConf[mid] >= t becomes true. exit 1
+  killed    site/stats.js:13  condition: P.sortedConf[mid] >= t becomes false. exit 1
+  killed    site/stats.js:13  compare: >= becomes >. exit 1
+  killed    site/stats.js:13  arithmetic: + becomes -. timed out after 60 s
+  killed    site/stats.js:13  number: 1 becomes 0. timed out after 60 s
+  killed    site/stats.js:18  arithmetic: - becomes +. exit 1
+  killed    site/stats.js:18  arithmetic: - becomes +. exit 1
+  killed    site/stats.js:19  arithmetic: / becomes *. exit 1
+  killed    site/stats.js:19  arithmetic: / becomes *. exit 1
+  killed    site/stats.js:20  arithmetic: - becomes +. exit 1
+  killed    site/stats.js:20  arithmetic: - becomes +. exit 1
+  killed    site/stats.js:20  arithmetic: - becomes +. exit 1
+  killed    site/stats.js:20  arithmetic: - becomes +. exit 1
+  survived  site/stats.js:23  condition: typeof module !== "undefined" && module.exports becomes true
+  killed    site/stats.js:23  condition: typeof module !== "undefined" && module.exports becomes false. exit 1
+  survived  site/stats.js:23  operand: delete typeof module !== "undefined" &&
+  survived  site/stats.js:23  operand: delete && module.exports
+  killed    site/stats.js:23  compare: !== becomes ===. exit 1
+  survived  site/stats.js:23  logic: && becomes ||
+  killed    site/stats.js:24  compare: !== becomes ===. exit 1

@@ -1,0 +1,68 @@
+[
+ {
+  "file": "pipeline/drift.py",
+  "find": "conf >= t",
+  "replace": "conf > t",
+  "why": "planted: conf >= t -> conf > t"
+ },
+ {
+  "file": "pipeline/drift.py",
+  "find": "w = np.asarray(mix)[label] / own[label]",
+  "replace": "w = np.asarray(mix)[label]",
+  "why": "planted: w = np.asarray(mix)[label] / own[label] -> w = np.asarray(mix)[label]"
+ },
+ {
+  "file": "pipeline/drift.py",
+  "find": "auto = pred == label, conf >= t",
+  "replace": "auto = pred == label, conf >= 0",
+  "why": "planted: auto = pred == label, conf >= t -> auto = pred == label, conf >= 0"
+ },
+ {
+  "file": "pipeline/drift.py",
+  "find": "share(ok, every)",
+  "replace": "share(auto, every)",
+  "why": "planted: share(ok, every) -> share(auto, every)"
+ },
+ {
+  "file": "pipeline/drift.py",
+  "find": "share(ok, auto)",
+  "replace": "share(ok, every)",
+  "why": "planted: share(ok, auto) -> share(ok, every)"
+ },
+ {
+  "file": "pipeline/drift.py",
+  "find": "2 * tp + fp + fn",
+  "replace": "2 * tp + fp + 2 * fn",
+  "why": "planted: 2 * tp + fp + fn -> 2 * tp + fp + 2 * fn"
+ },
+ {
+  "file": "pipeline/drift.py",
+  "find": "np.average(conf[m], weights=w[m])",
+  "replace": "np.average(conf[m])",
+  "why": "planted: np.average(conf[m], weights=w[m]) -> np.average(conf[m])"
+ },
+ {
+  "file": "pipeline/drift.py",
+  "find": "/ w.sum()\n",
+  "replace": "/ len(w)\n",
+  "why": "planted: / w.sum()  -> / len(w) "
+ },
+ {
+  "file": "pipeline/drift.py",
+  "find": "share(ok, label == c)",
+  "replace": "share(auto, label == c)",
+  "why": "planted: share(ok, label == c) -> share(auto, label == c)"
+ },
+ {
+  "file": "pipeline/drift.py",
+  "find": "if w[of].sum() else None",
+  "replace": "if w[of].sum() else 0.0",
+  "why": "planted: if w[of].sum() else None -> if w[of].sum() else 0.0"
+ },
+ {
+  "file": "pipeline/drift.py",
+  "find": "r(np.mean(f1))",
+  "replace": "r(np.median(f1))",
+  "why": "planted: r(np.mean(f1)) -> r(np.median(f1))"
+ }
+]

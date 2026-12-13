@@ -1,0 +1,6 @@
+# typed by hand: planted conf >= t -> conf > t in pipeline/drift.py
+drift numbers recompute:
+FAIL
+  hand cut: coverage 0.0, want 0.5
+  tfidf-svm.now via summarize.coverage: stored 0.6316, recomputed 0.6315
+planted lie (coverage +0.02) caught: True

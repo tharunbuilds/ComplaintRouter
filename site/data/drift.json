@@ -1,0 +1,258 @@
+{
+ "source": "CFPB Consumer Complaint Database Narratives Archive",
+ "files": [
+  "CCDB_Export_17_April_2026.zip"
+ ],
+ "received": [
+  "2026-04-01",
+  "2026-04-30"
+ ],
+ "n": 20940,
+ "left_out": 112,
+ "threshold": 0.8,
+ "classes": [
+  "Credit reporting",
+  "Debt collection",
+  "Credit card",
+  "Checking or savings",
+  "Mortgage",
+  "Student loan",
+  "Other"
+ ],
+ "text_by_queue": [
+  [
+   857,
+   561476
+  ],
+  [
+   6642,
+   28037
+  ],
+  [
+   3820,
+   8686
+  ],
+  [
+   3775,
+   7674
+  ],
+  [
+   1402,
+   3034
+  ],
+  [
+   766,
+   2001
+  ],
+  [
+   3678,
+   7155
+  ]
+ ],
+ "mix_then": [
+  0.17025,
+  0.121125,
+  0.15775,
+  0.20475,
+  0.143,
+  0.050625,
+  0.1525
+ ],
+ "mix_now": [
+  0.040926,
+  0.317192,
+  0.182426,
+  0.180277,
+  0.066953,
+  0.036581,
+  0.175645
+ ],
+ "models": {
+  "tfidf-lr": {
+   "then": {
+    "accuracy": 0.8341,
+    "macro_f1": 0.8415,
+    "ece": 0.0203,
+    "coverage": 0.6707,
+    "accuracy_auto": 0.9381,
+    "recall": [
+     0.859,
+     0.7946,
+     0.7892,
+     0.8327,
+     0.9397,
+     0.8889,
+     0.7689
+    ]
+   },
+   "now": {
+    "accuracy": 0.7945,
+    "macro_f1": 0.8067,
+    "ece": 0.0335,
+    "coverage": 0.6109,
+    "accuracy_auto": 0.9112,
+    "recall": [
+     0.846,
+     0.7471,
+     0.745,
+     0.7624,
+     0.9215,
+     0.8773,
+     0.7227
+    ]
+   },
+   "now_unweighted": {
+    "accuracy": 0.7657,
+    "macro_f1": 0.7636,
+    "ece": 0.0466,
+    "coverage": 0.5955,
+    "accuracy_auto": 0.8886,
+    "recall": [
+     0.846,
+     0.7471,
+     0.745,
+     0.7624,
+     0.9215,
+     0.8773,
+     0.7227
+    ]
+   },
+   "no_credit_reporting": {
+    "then": {
+     "accuracy": 0.829,
+     "coverage": 0.6561,
+     "accuracy_auto": 0.9378
+    },
+    "now": {
+     "accuracy": 0.784,
+     "coverage": 0.6007,
+     "accuracy_auto": 0.9071
+    }
+   }
+  },
+  "tfidf-svm": {
+   "then": {
+    "accuracy": 0.8406,
+    "macro_f1": 0.8473,
+    "ece": 0.0295,
+    "coverage": 0.69,
+    "accuracy_auto": 0.9353,
+    "recall": [
+     0.862,
+     0.7957,
+     0.7971,
+     0.8523,
+     0.9502,
+     0.9037,
+     0.7582
+    ]
+   },
+   "now": {
+    "accuracy": 0.8128,
+    "macro_f1": 0.8246,
+    "ece": 0.05,
+    "coverage": 0.6297,
+    "accuracy_auto": 0.9092,
+    "recall": [
+     0.8635,
+     0.784,
+     0.7605,
+     0.7767,
+     0.9322,
+     0.9034,
+     0.7398
+    ]
+   },
+   "now_unweighted": {
+    "accuracy": 0.7882,
+    "macro_f1": 0.7823,
+    "ece": 0.0579,
+    "coverage": 0.6226,
+    "accuracy_auto": 0.8827,
+    "recall": [
+     0.8635,
+     0.784,
+     0.7605,
+     0.7767,
+     0.9322,
+     0.9034,
+     0.7398
+    ]
+   },
+   "no_credit_reporting": {
+    "then": {
+     "accuracy": 0.8362,
+     "coverage": 0.6716,
+     "accuracy_auto": 0.9349
+    },
+    "now": {
+     "accuracy": 0.8024,
+     "coverage": 0.6214,
+     "accuracy_auto": 0.9057
+    }
+   }
+  },
+  "laya_ft": {
+   "then": {
+    "accuracy": 0.8165,
+    "macro_f1": 0.8204,
+    "ece": 0.0099,
+    "coverage": 0.6694,
+    "accuracy_auto": 0.927,
+    "recall": [
+     0.8377,
+     0.7657,
+     0.7433,
+     0.8364,
+     0.9362,
+     0.8593,
+     0.7557
+    ]
+   },
+   "now": {
+    "accuracy": 0.8012,
+    "macro_f1": 0.8111,
+    "ece": 0.0098,
+    "coverage": 0.6523,
+    "accuracy_auto": 0.9169,
+    "recall": [
+     0.8203,
+     0.8123,
+     0.7055,
+     0.7711,
+     0.9408,
+     0.8825,
+     0.7529
+    ]
+   },
+   "now_unweighted": {
+    "accuracy": 0.7864,
+    "macro_f1": 0.7739,
+    "ece": 0.0187,
+    "coverage": 0.6495,
+    "accuracy_auto": 0.9103,
+    "recall": [
+     0.8203,
+     0.8123,
+     0.7055,
+     0.7711,
+     0.9408,
+     0.8825,
+     0.7529
+    ]
+   },
+   "no_credit_reporting": {
+    "then": {
+     "accuracy": 0.8121,
+     "coverage": 0.6698,
+     "accuracy_auto": 0.9289
+    },
+    "now": {
+     "accuracy": 0.7973,
+     "coverage": 0.6611,
+     "accuracy_auto": 0.9157
+    }
+   }
+  }
+ }
+}

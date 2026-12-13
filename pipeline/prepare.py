@@ -3,7 +3,7 @@
 Why a mirror: the official CFPB CSV/API no longer carries narratives (checked Dec 2026).
 Mirror: Mouwiya/cfpb-consumer-complaints (a Parquet copy of the CFPB database, public-domain source data).
 """
-import urllib.request, pathlib, pandas as pd, pyarrow.parquet as pq
+import json, urllib.request, pathlib, pandas as pd, pyarrow.parquet as pq
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SHARDS = ROOT / "data/raw/shards"
@@ -39,6 +39,8 @@ def main():
     d["label"] = d["product"].map(CLASS_OF)
     assert d.label.notna().all(), d[d.label.isna()]["product"].unique()
     d = d.drop_duplicates("complaint_id")
+    facts = {"cap_per_class": CAP_PER_CLASS, "raw_credit_reporting_share": round(float((d.label == "Credit reporting").mean()), 4)}
+    (OUT / "facts.json").write_text(json.dumps(facts))
     # per-class cap, random but seeded; time distribution is preserved
     d = d.groupby("label", group_keys=False).apply(lambda g: g.sample(min(len(g), CAP_PER_CLASS), random_state=SEED))
     d = d.sort_values(["date", "complaint_id"]).reset_index(drop=True)

@@ -1,0 +1,10 @@
+[
+ {"file":"pipeline/check_results.py","find":"abs(got - want) > 6e-5","replace":"abs(got - want) > 5","why":"tolerance so loose a fabricated metric would pass"},
+ {"file":"pipeline/check_results.py","find":"(\"accuracy\", m[\"accuracy\"], ok.mean())","replace":"(\"accuracy\", m[\"accuracy\"], m[\"accuracy\"])","why":"accuracy compared with itself"},
+ {"file":"pipeline/check_results.py","find":"(\"macro_f1\", m[\"macro_f1\"], macro_f1(y, p, k))","replace":"(\"macro_f1\", m[\"macro_f1\"], m[\"macro_f1\"])","why":"macro F1 compared with itself"},
+ {"file":"pipeline/check_results.py","find":"(\"ece_cal\", m[\"ece_cal\"], ece(conf, ok))","replace":"(\"ece_cal\", m[\"ece_cal\"], m[\"ece_cal\"])","why":"ECE compared with itself"},
+ {"file":"pipeline/check_results.py","find":"if extra: problems.append","replace":"if False: problems.append","why":"a not-run model may carry numbers"},
+ {"file":"pipeline/check_results.py","find":"if any(b < a for a, b in zip(c[\"day\"], c[\"day\"][1:]))","replace":"if False","why":"date order not checked"},
+ {"file":"pipeline/check_results.py","find":"sum(b[\"n\"] for b in m[\"reliability_cal\"]) != n","replace":"False","why":"reliability bins may drop complaints"},
+ {"file":"pipeline/check_results.py","find":"ok = (p == y).astype(float)","replace":"ok = (p != y).astype(float)","why":"correctness inverted"}
+]

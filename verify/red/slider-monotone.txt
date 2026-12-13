@@ -1,0 +1,18 @@
+# made by 100x verify mutate
+# command: python3 pipeline/recompute_check.py
+# defect: pipeline/stats_probe.js:3 number: 0 becomes 1
+# exit: 1
+# digest: 7340a5769cbab177
+FAIL  slider-monotone. a planted defect made the check fail at pipeline/stats_probe.js:3: number: 0 becomes 1 (exit 1)
+Traceback (most recent call last):
+  File "<project>/pipeline/recompute_check.py", line 64, in <module>
+    main()
+  File "<project>/pipeline/recompute_check.py", line 49, in main
+    nodes = node_numbers(r)
+            ^^^^^^^^^^^^^^^
+  File "<project>/pipeline/recompute_check.py", line 23, in node_numbers
+    out = subprocess.run(["node", str(ROOT / "pipeline/stats_probe.js")], input=json.dumps(payload), capture_output=True, text=True, check=True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['node', '<project>/pipeline/stats_probe.js']' returned non-zero exit status 1.

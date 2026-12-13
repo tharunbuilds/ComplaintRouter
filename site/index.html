@@ -3,97 +3,88 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Complaint Router · confidence-gated triage on CFPB complaints</title>
-<meta name="description" content="Drag the confidence threshold and watch automation coverage fall while routing accuracy rises, on 8,000 held-out CFPB complaints.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%230e9f8e%27/%3E%3Cpath d=%27M9 18a7 7 0 0 1 14 0%27 stroke=%27white%27 stroke-width=%273%27 fill=%27none%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
+<title>Complaint Router · sorting CFPB complaints by model confidence</title>
+<meta name="description" content="Move the confidence threshold on 8,000 real CFPB complaints and see how many get sorted automatically, and how often the model agrees with the consumer.">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <header class="top">
-  <div class="brand"><span class="logo" aria-hidden="true"></span><div><h1>Complaint Router</h1><p>Confidence-gated triage on real CFPB complaints</p></div></div>
+  <div class="brand"><span class="logo" aria-hidden="true"></span><div><h1>Complaint Router</h1><p>Real US consumer finance complaints, sorted by a model or sent to a person · <a href="https://github.com/tharunbuilds/ComplaintRouter">Code on GitHub</a></p></div></div>
   <nav id="models" class="seg" aria-label="Model"></nav>
 </header>
+<p id="loading" class="loading">Loading held-out complaints…</p>
 
 <main>
   <section class="hero card" aria-labelledby="hero-h">
+    <h2 id="hero-h" class="headline">It sorts the complaints it is sure about, and passes the rest to a person.</h2>
     <div class="hero-left">
-      <p class="eyebrow">Auto-route when the model is at least</p>
-      <h2 id="hero-h" class="thr"><output id="thr-out">0.80</output><span>confident</span></h2>
+      <p class="eyebrow">Sort automatically when the model is at least</p>
+      <p class="thr"><output id="thr-out">0.80</output><span>confident</span></p>
       <div class="slider-wrap">
-        <input id="thr" type="range" min="0.70" max="0.95" step="0.01" value="0.80" aria-label="Confidence threshold for automatic routing">
+        <input id="thr" type="range" disabled min="0.70" max="0.95" step="0.01" value="0.80" aria-label="Confidence threshold for automatic sorting">
         <div class="ticks"><span>0.70<em>more automation</em></span><span>0.95<em>more accuracy</em></span></div>
       </div>
-      <div class="kpis">
-        <div class="kpi"><label>Automation coverage</label><b id="k-cov">–</b><small id="k-cov-s"></small></div>
-        <div class="kpi"><label>Accuracy on auto-routed</label><b id="k-acc">–</b><small id="k-acc-s"></small></div>
-        <div class="kpi"><label>Sent to human review</label><b id="k-rev">–</b><small id="k-rev-s"></small></div>
-        <div class="kpi"><label>Wrong routes avoided</label><b id="k-saved">–</b><small id="k-saved-s"></small></div>
-      </div>
-      <div class="lanebar" aria-hidden="true">
-        <div id="lb-ok" class="seg-ok"></div><div id="lb-bad" class="seg-bad"></div><div id="lb-rev" class="seg-rev"></div>
-      </div>
-      <ul class="legend">
-        <li><i class="d ok"></i>Auto-routed, matches consumer's label</li>
-        <li><i class="d bad"></i>Auto-routed, differs</li>
-        <li><i class="d rev"></i>Human review</li>
-      </ul>
     </div>
     <div class="hero-right">
-      <h3>Coverage versus accuracy</h3>
-      <p class="sub">Every point is one threshold. The bold stretch is the slider's range.</p>
-      <svg id="curve" viewBox="0 0 520 330" role="img" aria-label="Coverage versus accuracy curve"></svg>
+      <div class="kpis">
+        <div class="kpi"><span class="lbl">Sorted automatically</span><b id="k-cov">–</b><small id="k-cov-s"></small></div>
+        <div class="kpi"><span class="lbl">Right on those</span><b id="k-acc">–</b><small id="k-acc-s"></small></div>
+      </div>
+      <p id="trust" class="take"></p>
     </div>
   </section>
 
-  <section class="grid2">
-    <article class="card">
-      <h3>Are the confidences trustworthy?</h3>
-      <p class="sub" id="cal-sub"></p>
-      <svg id="calib" viewBox="0 0 360 300" role="img" aria-label="Reliability diagram"></svg>
-    </article>
-    <article class="card">
-      <h3>Model comparison</h3>
-      <p class="sub">Measured on the same 8,000 held-out complaints. Coverage and accuracy follow the slider.</p>
-      <div class="tablewrap"><table id="cmp"></table></div>
-    </article>
-  </section>
-
-  <section class="card queue">
+  <section class="card run" aria-labelledby="run-h">
     <div class="qhead">
-      <div><h3>Review queue replay</h3><p class="sub">Complaints arrive in date order. Below the threshold they wait for a person. Click one to read it.</p></div>
-      <div class="qctl"><span id="q-prog"></span><button id="replay" class="btn">▶ Replay</button></div>
+      <div><h3 id="run-h">Sorting run</h3><p class="sub">This replays saved predictions, oldest first. No model runs in your browser. Click any complaint to read it.</p></div>
+      <div class="qctl"><label class="cut">Cut <output id="run-thr">0.80</output><input id="thr3" type="range" min="0.70" max="0.95" step="0.01" value="0.80" aria-label="Confidence threshold (sorting run)"></label><button id="replay" class="btn" type="button">▶ Run</button></div>
+    </div>
+    <dl class="counts"><div><dt>Processed</dt><dd id="q-prog">0</dd></div><div class="ok"><dt>Sorted automatically</dt><dd id="q-auto-n">0</dd></div><div class="rev"><dt>Human review</dt><dd id="q-rev-n">0</dd></div></dl>
+    <div class="stage">
+      <ol id="cards" class="cards"></ol>
+      <div id="now" class="now"></div>
     </div>
     <div class="lanes">
-      <div class="lane auto"><h4>Auto-routed <b id="q-auto-n">0</b></h4><ul id="q-auto"></ul></div>
-      <div class="lane rev"><h4>Human review <b id="q-rev-n">0</b></h4><ul id="q-rev"></ul></div>
+      <div class="lane auto"><h4>Sorted automatically</h4><ul id="q-auto"></ul></div>
+      <div class="lane rev"><h4>Human review</h4><ul id="q-rev"></ul></div>
     </div>
   </section>
 
-  <section class="grid2">
-    <article class="card">
-      <h3>Confident, and wrong</h3>
-      <p class="sub">The most confident mistakes. These are what a threshold cannot catch.</p>
-      <ul id="hc" class="rows"></ul>
-    </article>
-    <article class="card">
-      <h3>Where the model disagrees with the form</h3>
-      <p class="sub">Most common consumer-label → model-choice pairs among mistakes.</p>
-      <ul id="pairs" class="rows"></ul>
-    </article>
+  <section class="card">
+    <h3>Model comparison</h3>
+    <p class="sub">Every model is tested on the same <span data-f="n"></span> complaints. The middle two columns follow the slider. "Right" means it picked the product the consumer picked. <a href="https://huggingface.co/convaiinnovations/laya">Laya</a> is an open-source model, shown before and after fine-tuning.</p>
+    <div class="tablewrap"><table id="cmp"></table></div>
+  </section>
+
+  <section class="card" id="drift" aria-labelledby="drift-h" hidden>
+    <h3 id="drift-h">Three years later</h3>
+    <p class="sub" id="drift-sub"></p>
+    <div class="tablewrap"><table id="drift-t"></table></div>
+    <p id="drift-note" class="take"></p>
+  </section>
+
+  <section class="card">
+    <h3>Confident mistakes</h3>
+    <p class="sub">The mistakes the model was surest about. A threshold lets these through. Some may be the form's mistake, such as a foreclosure filed under Debt collection.</p>
+    <ul id="hc" class="rows"></ul>
   </section>
 
   <footer class="card note">
-    <h3>Read this before trusting any number</h3>
+    <h3>Before you trust these numbers</h3>
     <ul>
-      <li><b>Labels are not ground truth.</b> “Accuracy” means agreement with the product the consumer picked on the complaint form. Consumers often pick a neighbouring product.</li>
-      <li><b>Held out in time.</b> Trained on complaints before 2022-10-09, calibrated on the next slice, tested on the latest. Numbers come from <code>data/results.json</code>, computed offline; this page runs no model and makes no network calls after loading.</li>
-      <li><b>Class mix is capped.</b> Credit reporting is 66% of raw complaints, so each product is capped at 15,000 rows. Raw-mix accuracy would look higher and mean less.</li>
-      <li><b>Data ends 2023-03-11.</b> The official CFPB feed no longer carries narratives, so this uses a public Parquet copy. “Replay” is a replay, not a live feed.</li>
-      <li><b>Gemini rows say “not run”</b> because no API key was used to produce them. Nothing here is estimated.</li>
+      <li>CFPB is the US Consumer Financial Protection Bureau, which collects these complaints.</li>
+      <li>"Right" and "accuracy" mean the model picked the same product the consumer picked on the complaint form. The form isn't always right, because people often pick a neighbouring product.</li>
+      <li>The test complaints are newer than the training ones. The model trained on the earliest <span data-f="trainShare"></span> (to <span data-f="trainEnd"></span>), was calibrated on the next <span data-f="calibShare"></span> and was tested on the latest <span data-f="testShare"></span>. The numbers were computed offline and saved in <code>data/results.json</code>. This page runs no model and makes no network calls after it loads.</li>
+      <li>Credit reporting is <span data-f="rawShare"></span> of the raw complaints from the training years, so each product is capped at <span data-f="cap"></span> rows. Without the cap, accuracy would look higher and tell you less.</li>
+      <li>The training and test data end on <span data-f="dataEnd"></span> and come from a public Parquet copy. CFPB stopped publishing complaint text in August 2026 and keeps an archive of the earlier text, which the 2026 check uses. The sorting run replays old complaints. It isn't a live feed.</li>
     </ul>
   </footer>
 </main>
 
-<aside id="insp" class="insp" hidden aria-live="polite"></aside>
+<div id="scrim" class="scrim" hidden></div>
+<aside id="insp" class="insp" hidden role="dialog" aria-modal="true" aria-label="Complaint detail"></aside>
+<div id="dock" class="dock" hidden><output id="dock-thr">0.80</output><input id="thr2" type="range" min="0.70" max="0.95" step="0.01" value="0.80" aria-label="Confidence threshold (docked copy)"><span id="dock-s"></span><button class="dock-x" type="button" aria-label="Hide the slider bar">✕</button></div>
 <noscript><p style="padding:2rem">This dashboard needs JavaScript.</p></noscript>
 <script src="stats.js"></script>
 <script src="app.js"></script>
